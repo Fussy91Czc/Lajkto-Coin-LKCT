@@ -1,6 +1,8 @@
 # Catholic Coin · CATH
 
-**Kandidát 1.0.0-rc1.** Hlavní síť CATH používá SHA-256d, Scrypt a RandomX. Před finálním vydáním se čeká na první dokončené kolo a potvrzenou výplatu na hlavní síti. [Web CATH](https://lajkto.eu/cath/mainnet/) · [Pool a pravidla](https://lajkto.eu/cath/mainnet/?lang=cs#pool-payouts)
+**Hlavní síť CATH.** Těží se na SHA‑256d, Scrypt a RandomX. Oba uzly potvrdily první výplaty v bloku 132. Tato větev obsahuje údržbovou verzi výplatního programu 1.1.2. [Živý pool a vyhledání těžaře](https://lajkto.eu/pool/cath.php?lang=cs) · [Blok 468](https://lajkto.eu/pool/cath-explorer.php?lang=cs&view=mainnet&q=468)
+
+**Výplatní program 1.1.2** kontroluje vstupy na obou uzlech a počká na potvrzení předchozí platby. [Kompletní aktualizovaná sada pro provozovatele](https://lajkto.eu/cath/downloads/CATH-Operator-1.0.0-rc1-payout-1.1.2.zip) · [Změny a testy](pool/PAYOUT-1.1.2.md)
 
 | Dokument | Česky | English | Deutsch |
 |---|---|---|---|
@@ -9,7 +11,7 @@
 | Vlastní uzel | [Návod](docs/node.cs.md) | [Node guide](docs/node.en.md) | [Knotenanleitung](docs/node.de.md) |
 | Vlastní pool | [Návod](pool/README.md) | [Pool guide](pool/OPERATORS.en.md) | [Pool-Anleitung](pool/BETREIBER.de.md) |
 
-Pro vlastní uzel a pool rozbal [úplný balík pro provozovatele](https://lajkto.eu/cath/downloads/CATH-Operator-1.0.0-rc1.zip) a příkazy z návodu spusť v jeho kořenové složce. Obsahuje mj. zdroje, konfigurační vzor, web poolu, všechny tři whitepapery v PDF a tři úplné knihy. [Uzel Linux x86_64](https://lajkto.eu/cath/downloads/CATH-Node-1.0.0-rc1-linux-x86_64.tar.gz) · [Nativní zdroje](https://lajkto.eu/cath/downloads/CATH-1.0.0-rc1-source.zip) · [Číst Bibli na webu](https://lajkto.eu/cath/biblia/)
+Pro vlastní uzel a pool rozbal [úplný balík pro provozovatele](https://lajkto.eu/cath/downloads/CATH-Operator-1.0.0-rc1-payout-1.1.2.zip) a příkazy z návodu spusť v jeho kořenové složce. Obsahuje mj. zdroje, konfigurační vzor, web poolu, všechny tři whitepapery v PDF a tři úplné knihy. [Uzel Linux x86_64](https://lajkto.eu/cath/downloads/CATH-Node-1.0.0-rc1-linux-x86_64.tar.gz) · [Nativní zdroje](https://lajkto.eu/cath/downloads/CATH-1.0.0-rc1-source.zip) · [Číst Bibli na webu](https://lajkto.eu/cath/biblia/)
 
 | Peněženka | Stažení |
 |---|---|
