@@ -249,8 +249,8 @@ def settle(book, port, wallet, maturity=60, validate_round=None, commission=None
             new_state=process_local_round(book,port,wallet,commission,validate_round,
                                          (anchor,height,last_hash,packed,state,txdata))
             if new_state is not None:results.append((height,new_state))
-            if new_state!="paid":break
-            continue
+            # Independent RC2 operators process one durable round action per timer tick.
+            break
         with book.write():
             record = book.db.execute("SELECT height,last_hash,details,state,txs FROM rounds WHERE anchor=?",(anchor,)).fetchone()
             if record is None:
