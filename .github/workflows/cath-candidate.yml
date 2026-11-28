@@ -1,0 +1,60 @@
+name: Prepare Catholic Coin 1.0.0-rc1 draft
+on:
+  push:
+    branches: [cath-1.0.0-rc1]
+    paths:
+      - '.github/workflows/cath-candidate.yml'
+      - '.github/scripts/publish-cath-artifacts.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cath-1-0-0-rc1
+  cancel-in-progress: false
+jobs:
+  prepare-draft:
+    if: github.repository == 'Fussy91Czc/Lajkto-Coin-LKCT' && github.ref == 'refs/heads/cath-1.0.0-rc1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: cath-1.0.0-rc1
+          persist-credentials: false
+      - name: Verify the operator kit in temporary storage
+        shell: bash
+        run: |
+          set -euo pipefail
+          assets="$RUNNER_TEMP/cath-assets"
+          mkdir -p "$assets"
+          kit=CATH-Operator-1.0.0-rc1.zip
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 3 \
+            "https://lajkto.eu/cath/downloads/$kit" -o "$assets/$kit"
+          echo "ddddb05572c47ca9299ce62c61290bdb2135c680e84ea1ca9d0688d5afd8b3b4  $assets/$kit" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/cath-operator"
+          unzip -q "$assets/$kit" -d "$RUNNER_TEMP/cath-operator"
+          cd "$RUNNER_TEMP/cath-operator"
+          sha256sum --quiet --check SHA256SUMS
+      - name: Verify wallets, node, source code, Bible and whitepapers
+        shell: bash
+        run: |
+          set -euo pipefail
+          assets="$RUNNER_TEMP/cath-assets"
+          cd "$RUNNER_TEMP/cath-operator"
+          for attempt in 1 2 3; do
+            if python3 release/fetch.py all --dest "$assets"; then break; fi
+            test "$attempt" -lt 3
+          done
+          for lang in cs en de; do
+            upper=$(echo "$lang" | tr '[:lower:]' '[:upper:]')
+            cp "docs/whitepaper.$lang.pdf" "$assets/CATH-Whitepaper-$upper-1.0.0-rc1.pdf"
+          done
+          cd "$assets"
+          sha256sum * > "$RUNNER_TEMP/CATH-1.0.0-rc1-SHA256SUMS.txt"
+          cp "$RUNNER_TEMP/CATH-1.0.0-rc1-SHA256SUMS.txt" .
+          sha256sum --quiet --check CATH-1.0.0-rc1-SHA256SUMS.txt
+      - name: Attach verified assets to an unpublished CATH draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/publish-cath-artifacts.py "$RUNNER_TEMP/cath-assets" "$GITHUB_SHA"
