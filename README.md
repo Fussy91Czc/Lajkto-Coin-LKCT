@@ -1,13 +1,22 @@
 # Catholic Coin · CATH
 
-Veřejný kandidát 1.0.0-rc1 pro těžaře a provozovatele nativní sítě CATH. Balík pro provozovatele obsahuje technický whitepaper, Bibli a návody na uzel a pool v češtině, angličtině a němčině, zdrojové soubory a kontrolní součty. [Stáhnout balík pro provozovatele](https://lajkto.eu/cath/downloads/CATH-Operator-1.0.0-rc1.zip) · [Web CATH](https://lajkto.eu/cath/mainnet/)
+**Kandidát 1.0.0-rc1.** Hlavní síť CATH používá SHA-256d, Scrypt a RandomX. Před finálním vydáním se čeká na první dokončené kolo a potvrzenou výplatu na hlavní síti. [Web CATH](https://lajkto.eu/cath/mainnet/) · [Pool a pravidla](https://lajkto.eu/cath/mainnet/?lang=cs#pool-payouts)
+
+| Dokument | Česky | English | Deutsch |
+|---|---|---|---|
+| Technický whitepaper | [Číst](docs/whitepaper.cs.md) | [Read](docs/whitepaper.en.md) | [Lesen](docs/whitepaper.de.md) |
+| Biblia Catholica 0.4.0 | [PDF · 203 stran](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.0-cs.pdf) | [PDF · 217 pages](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.0-en.pdf) | [PDF · 226 Seiten](https://lajkto.eu/cath/downloads/Biblia-Catholica-0.4.0-de.pdf) |
+| Vlastní uzel | [Návod](docs/node.cs.md) | [Node guide](docs/node.en.md) | [Knotenanleitung](docs/node.de.md) |
+| Vlastní pool | [Návod](pool/README.md) | [Pool guide](pool/OPERATORS.en.md) | [Pool-Anleitung](pool/BETREIBER.de.md) |
+
+Pro vlastní uzel a pool rozbal [úplný balík pro provozovatele](https://lajkto.eu/cath/downloads/CATH-Operator-1.0.0-rc1.zip) a příkazy z návodu spusť v jeho kořenové složce. Obsahuje mj. zdroje, konfigurační vzor, web poolu, všechny tři whitepapery v PDF a tři úplné knihy. [Uzel Linux x86_64](https://lajkto.eu/cath/downloads/CATH-Node-1.0.0-rc1-linux-x86_64.tar.gz) · [Nativní zdroje](https://lajkto.eu/cath/downloads/CATH-1.0.0-rc1-source.zip) · [Číst Bibli na webu](https://lajkto.eu/cath/biblia/)
 
 | Peněženka | Stažení |
 |---|---|
-| Android ARM64 1.0.0 | [APK](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.0.apk) |
-| Linux x86_64 RC2 | [AppImage](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.0-rc2-Linux-x86_64.AppImage) · [Ubuntu DEB](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.0-rc2-Ubuntu22.04-amd64.deb) |
-| Windows x64 RC1 | [ZIP](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.0-rc1-Windows-x64.zip) |
+| Android ARM64 1.0.0 | [Podepsané APK](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.0.apk) |
+| Linux x86_64 RC2 | [Ubuntu DEB](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.0-rc2-Ubuntu22.04-amd64.deb) · [AppImage](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.0-rc2-Linux-x86_64.AppImage) |
+| Windows x64 RC1 | [Přenosný ZIP](https://lajkto.eu/cath/downloads/CATH-Wallet-1.0.0-rc1-Windows-x64.zip) |
 
-Na fyzickém telefonu prošla těžba RandomX na testnetovém portu 43335. Pro hlavní síť otevři Android 1.0.0 a v záložce **Těžba** zkontroluj port **43435**. Hlavní pool používá 43433 pro SHA-256d, 43434 pro Scrypt a 43435 pro RandomX. K 28. listopadu čeká na první dokončené kolo a potvrzenou výplatu. [Pool a pravidla výplat](https://lajkto.eu/cath/mainnet/?lang=cs#pool-payouts) · [Číst Bibli](https://lajkto.eu/cath/biblia/)
+Velikosti a SHA-256 peněženek jsou v [manifestu](release/assets.json). Windows RC1 nemá podpis Authenticode. SHA-256 kompletního balíku pro provozovatele je `ddddb05572c47ca9299ce62c61290bdb2135c680e84ea1ca9d0688d5afd8b3b4`.
 
-SHA-256 balíku pro provozovatele: `ddddb05572c47ca9299ce62c61290bdb2135c680e84ea1ca9d0688d5afd8b3b4`.
+Na mobilu otevři Android peněženku pro hlavní síť a klepni na **Těžba → Spustit těžbu**. Mainnet používá `46.36.37.246:43433` pro SHA-256d, `43434` pro Scrypt a `43435` pro RandomX. Testnet používá porty `43333–43335`. Fyzický Android na testnetu ukázal 12,3 H/s, 402 přijatých a 0 odmítnutých podílů. Sdílená těžba má provizi 1 %, SOLO 2 %. Minimum pro výplatu těžaři je 20 CATH.
