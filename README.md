@@ -1,5 +1,11 @@
 # Catholic Coin · CATH
 
+## Android peněženka 1.0.2
+
+Pokud máš v telefonu CATH Wallet pro hlavní síť, otevři APK a zvol **Aktualizovat**. **Přehled → Moje peněženky** zpřístupní výběr i přidání knihy od první uložené adresy. V části **Těžba → Hlášky těžaře** najdeš zprávy poolu s časem. V **Odeslat** zadáš variabilní symbol. V **Přijmout** vytvoříš adresu s VS pro plátce. Historie zachová i úvodní nuly.
+
+[Stáhnout Android ARM64](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-arm64-1.0.2.apk) · [Zdrojový kód](wallet/android) · [Zdrojové kódy v ZIP](https://lajkto.eu/cath/downloads/CATH-Wallet-Android-1.0.2-source.zip) · [Kontrolní součty a výsledky zkoušek](release/android-1.0.2.json)
+
 **Hlavní síť CATH.** Těží se na SHA‑256d, Scrypt a RandomX. Oba uzly potvrdily první výplaty v bloku 132. Tato větev obsahuje údržbovou verzi výplatního programu 1.1.2. Zabalené vydání vychází z instalační sady RC2. [Samostatné zdroje a historie Gitu](https://lajkto.eu/cath/downloads/Catholic-Coin-CATH-1.0.0-rc2-payout-1.1.2.bundle) [Živý pool a vyhledání těžaře](https://lajkto.eu/pool/cath.php?lang=cs) · [Blok 468](https://lajkto.eu/pool/cath-explorer.php?lang=cs&view=mainnet&q=468)
 
 **Výplatní program 1.1.2** kontroluje vstupy na obou uzlech a počká na potvrzení předchozí platby. [Kompletní aktualizovaná sada pro provozovatele](https://lajkto.eu/cath/downloads/CATH-Operator-1.0.0-rc2-payout-1.1.2.zip) · [Změny a testy](pool/PAYOUT-1.1.2.md)
