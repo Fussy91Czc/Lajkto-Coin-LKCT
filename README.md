@@ -6,6 +6,8 @@ Official public repository for **LKCT**, an independent CryptoNote-derived block
 
 ## Current release — start here
 
+**2 December 2026:** the current desktop wallet is **R17.1 (revision 25)** for Windows and Linux. The currently signed Android wallet is **R16 (versionCode 23)** in both original signing tracks. Wallet and node releases are independent.
+
 **24 November 2026:** the official mainnet node runs LKCT **v1.2 r2** (`0.18.5.1-a8f39fef5`). Protocol v17 activates at **block 100,000**. The node is already deployed; the new consensus rules and staking are not yet active.
 
 | I want to… | Where to go |
@@ -21,19 +23,23 @@ Official public repository for **LKCT**, an independent CryptoNote-derived block
 
 ## Wallet downloads
 
-The wallet application and blockchain node have **separate release versions**. The current desktop wallet remains RC5. Android updates must match the installed wallet's signing certificate.
+**Desktop R17.1 (revision 25)** includes an encrypted recipient address book, encrypted payment messages with durable delivery retries, and confirmation counts directly in history. R17.1 also fixes message-session locking: locking clears the active message view and invalidates old network replies; unlocking reloads the saved encrypted cache. Message delivery retries do not send the payment again.
 
 | Platform / signing track | Current offered wallet | Download |
 | --- | --- | --- |
-| Windows x64 | v1.2-rc5, pack2 | [ZIP](https://lajkto.eu/lkct/downloads/LKCT-Wallet-Windows-x64-v1.2-rc5-pack2.zip) |
-| Ubuntu 22.04+ x64 | v1.2-rc5 | [DEB](https://lajkto.eu/lkct/downloads/LKCT-Wallet-v1.2-rc5-Ubuntu22.04-amd64.deb) · [AppImage](https://lajkto.eu/lkct/downloads/LKCT-Wallet-v1.2-rc5-Linux-x86_64.AppImage) |
-| Debian 11 Legacy x64 | v1.2-rc5 | [DEB](https://lajkto.eu/lkct/downloads/LKCT-Wallet-v1.2-rc5-Debian11-Legacy-amd64.deb) · [Portable TAR.GZ](https://lajkto.eu/lkct/downloads/LKCT-Wallet-Linux-Legacy-x86_64-v1.2-rc5.tar.gz) |
-| Android ARM64, R7/R8/R8a signing track | R13, versionCode 19 | [Official APK update](https://lajkto.eu/lkct/android-wallet-download.php?track=r7) |
-| Android ARM64, 22 September signing track | v1.2-rc5 | [Official APK update](https://lajkto.eu/lkct/android-wallet-download.php?track=september) |
+| Windows x64 | R17.1, revision 25 | [ZIP](https://lajkto.eu/lkct/downloads/LKCT-Wallet-Windows-x64-R17.1.zip) |
+| Ubuntu 22.04+ x64 | R17.1, revision 25 | [DEB](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R17.1-Ubuntu22.04-amd64.deb) · [AppImage](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R17.1-Linux-x86_64.AppImage) |
+| Debian 11 Legacy x64 | R17.1, revision 25 | [DEB](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R17.1-Debian11-Legacy-amd64.deb) · [Portable TAR.GZ](https://lajkto.eu/lkct/downloads/LKCT-Wallet-Linux-Legacy-x86_64-R17.1.tar.gz) |
+| Android ARM64, R7/R8/R8a signing track | R16, versionCode 23 | [Official APK update](https://lajkto.eu/lkct/android-wallet-download.php?track=r7) |
+| Android ARM64, 22 September signing track | R16, versionCode 23 | [Official APK update](https://lajkto.eu/lkct/android-wallet-download.php?track=september) |
 
-[RC5 release and assets on GitHub](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/tag/v1.2-wallet-rc5) · [RC5 SHA-256 checksums](https://lajkto.eu/lkct/downloads/LKCT-Wallet-v1.2-rc5-SHA256SUMS-2.txt) · [Android signing-aware update feed](https://lajkto.eu/lkct/downloads/android-wallet-updates.json)
+[R17.1 release and assets on GitHub](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/tag/wallet-r17.1) · [R17.1 SHA-256 checksums](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/download/wallet-r17.1/SHA256SUMS.txt) · [Reviewed release manifest](wallet-releases/current.json) · [Release notes in Czech, English and German](wallet-releases/RELEASE-NOTES.md) · [Android signing-aware update feed](https://lajkto.eu/lkct/downloads/android-wallet-updates.json)
 
-The Android R13 first signing track is currently served by the official website; it is not yet a separate GitHub release. R13 for the second signing track remains pending. Physical-device background mining and node hosting have not yet been verified. Do not uninstall an existing wallet to bypass a signature mismatch. Securely back up recovery information before upgrading.
+The five desktop packages are mirrored from the official server only after their exact sizes and SHA-256 hashes pass verification. Windows has no Authenticode signature. The signed automatic-update feed is a separate channel and is not promoted to R17.1 by this release.
+
+Keep the existing wallet, `.keys` file and synchronization cache when updating. Payment messages require a compatible wallet on both sides; the recipient must open the updated wallet once to register its public message key. Desktop regression tests cover locking, delayed replies, native recipient persistence, signatures and the packaged UI with the signed node bundle. They do not represent a funded mainnet transfer test.
+
+Android R16 is available in both original signing tracks. Update over the matching installed application. Do not uninstall an existing wallet to bypass a signature mismatch. Securely back up recovery information before upgrading. A newer Android release and mobile RandomX performance profiles are being prepared separately; unsigned candidate APKs are not offered here. Physical-device background mining and node hosting have not been verified by this desktop release.
 
 To install and host the signed r2 node inside a compatible wallet, open **Settings → Network & node → Download and install node v1.2**, complete installation, then enable hosting. Activation remains determined by blockchain height, not installation time.
 
@@ -71,6 +77,8 @@ Precision is eight decimal places. The post-activation staking reward reserve ca
 | `pool-r2/` | Public Miningcore compatibility patch, coin definition, safe example configuration and setup instructions |
 | `src/` | Selected, historical consensus and genesis source snapshot; not a complete buildable r2 node tree |
 | `tools/` | Published monetary-policy audit tooling for the source snapshot |
+| `wallet-releases/` | Reviewed desktop release manifest and multilingual release notes |
+| `scripts/mirror-wallet-release.py` | Exact-size and SHA-256 verification for immutable release mirrors |
 | [PUBLICATION_SCOPE.md](PUBLICATION_SCOPE.md) | Public/private source boundary |
 | [SECURITY.md](SECURITY.md) | Security guidance and reporting |
 | [UPSTREAM.md](UPSTREAM.md), [LICENSE](LICENSE) | Upstream attribution and licensing |
