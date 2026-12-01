@@ -1,0 +1,33 @@
+{
+  "schema": "lajkto-wallet-release-v1",
+  "coin": "LKCT",
+  "tag": "wallet-r17.1",
+  "title": "LKCT Wallet R17.1 (revision 25)",
+  "assets": [
+    {
+      "name": "LKCT-Wallet-Windows-x64-R17.1.zip",
+      "bytes": 127623717,
+      "sha256": "0ac737da05fe936d45d74af1d7bae39b46a166821144210ae01ceb162d1ee389"
+    },
+    {
+      "name": "LKCT-Wallet-Linux-Legacy-x86_64-R17.1.tar.gz",
+      "bytes": 88694229,
+      "sha256": "4a316ddc64f738bacc8e0a93c369538c49c046511ee42be73cec4517d80e0dec"
+    },
+    {
+      "name": "LKCT-Wallet-R17.1-Debian11-Legacy-amd64.deb",
+      "bytes": 60332004,
+      "sha256": "6ba0ba9ac9c5bf940616996ade806ad5bcb436a39bb8f6ddc43120fa37855874"
+    },
+    {
+      "name": "LKCT-Wallet-R17.1-Ubuntu22.04-amd64.deb",
+      "bytes": 60332432,
+      "sha256": "6c7b2fd78d143818e3e479bc795d51705b7d922c8dd8a93178084eaec58bc624"
+    },
+    {
+      "name": "LKCT-Wallet-R17.1-Linux-x86_64.AppImage",
+      "bytes": 88758776,
+      "sha256": "6f3d6264707acf679cfafaa7fd828a8d3ca3e737a4aa020e86fa6ad835ec723c"
+    }
+  ]
+}
