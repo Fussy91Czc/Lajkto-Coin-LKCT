@@ -6,7 +6,7 @@ Official public repository for **LKCT**, an independent CryptoNote-derived block
 
 ## Current release — start here
 
-**2 December 2026:** the current desktop wallet is **R17.1 (revision 25)** for Windows and Linux. The currently signed Android wallet is **R16 (versionCode 23)** in both original signing tracks. Wallet and node releases are independent.
+**2 December 2026:** the current desktop wallet is **R17.1 (revision 25)** for Windows and Linux. The current signed Android wallet is **R18 (versionCode 26)** in both original signing tracks, with mobile RandomX performance profiles. Wallet and node releases are independent.
 
 **24 November 2026:** the official mainnet node runs LKCT **v1.2 r2** (`0.18.5.1-a8f39fef5`). Protocol v17 activates at **block 100,000**. The node is already deployed; the new consensus rules and staking are not yet active.
 
@@ -30,8 +30,8 @@ Official public repository for **LKCT**, an independent CryptoNote-derived block
 | Windows x64 | R17.1, revision 25 | [ZIP](https://lajkto.eu/lkct/downloads/LKCT-Wallet-Windows-x64-R17.1.zip) |
 | Ubuntu 22.04+ x64 | R17.1, revision 25 | [DEB](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R17.1-Ubuntu22.04-amd64.deb) · [AppImage](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R17.1-Linux-x86_64.AppImage) |
 | Debian 11 Legacy x64 | R17.1, revision 25 | [DEB](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R17.1-Debian11-Legacy-amd64.deb) · [Portable TAR.GZ](https://lajkto.eu/lkct/downloads/LKCT-Wallet-Linux-Legacy-x86_64-R17.1.tar.gz) |
-| Android ARM64, R7/R8/R8a signing track | R16, versionCode 23 | [Official APK update](https://lajkto.eu/lkct/android-wallet-download.php?track=r7) |
-| Android ARM64, 22 September signing track | R16, versionCode 23 | [Official APK update](https://lajkto.eu/lkct/android-wallet-download.php?track=september) |
+| Android ARM64, R7/R8/R8a signing track | R18, versionCode 26 | [Official APK update](https://lajkto.eu/lkct/android-wallet-download.php?track=r7) |
+| Android ARM64, 22 September signing track | R18, versionCode 26 | [Official APK update](https://lajkto.eu/lkct/android-wallet-download.php?track=september) |
 
 [R17.1 release and assets on GitHub](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/tag/wallet-r17.1) · [R17.1 SHA-256 checksums](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/download/wallet-r17.1/SHA256SUMS.txt) · [Reviewed release manifest](wallet-releases/current.json) · [Release notes in Czech, English and German](wallet-releases/RELEASE-NOTES.md) · [Android signing-aware update feed](https://lajkto.eu/lkct/downloads/android-wallet-updates.json)
 
@@ -39,7 +39,9 @@ The five desktop packages are mirrored from the official server only after their
 
 Keep the existing wallet, `.keys` file and synchronization cache when updating. Payment messages require a compatible wallet on both sides; the recipient must open the updated wallet once to register its public message key. Desktop regression tests cover locking, delayed replies, native recipient persistence, signatures and the packaged UI with the signed node bundle. They do not represent a funded mainnet transfer test.
 
-Android R16 is available in both original signing tracks. Update over the matching installed application. Do not uninstall an existing wallet to bypass a signature mismatch. Securely back up recovery information before upgrading. A newer Android release and mobile RandomX performance profiles are being prepared separately; unsigned candidate APKs are not offered here. Physical-device background mining and node hosting have not been verified by this desktop release.
+**Android R18 (versionCode 26)** is available in both original signing tracks and includes recipient contacts, encrypted payment messages, confirmation counts, and Auto / Light / Balanced / Fast / Turbo RandomX profiles. JIT and the full dataset are used only when available; actual free memory, user limits and thermal state control mining. Preparation stays responsive and can be cancelled. Update over the matching installed application and securely back up recovery information first; do not uninstall a wallet to bypass a signature mismatch. No physical-phone hashrate benchmark or sustained thermal test has been performed.
+
+[R18 Android release and APKs](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/tag/wallet-android-r18) · [R18 Android checksums](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/download/wallet-android-r18/SHA256SUMS.txt) · [Reviewed Android manifest](wallet-releases/android-current.json) · [Android release notes in Czech, English and German](wallet-releases/ANDROID-RELEASE-NOTES.md). The repository's Latest release remains the desktop R17.1; Android updates use their signing-aware channel.
 
 To install and host the signed r2 node inside a compatible wallet, open **Settings → Network & node → Download and install node v1.2**, complete installation, then enable hosting. Activation remains determined by blockchain height, not installation time.
 
@@ -77,7 +79,7 @@ Precision is eight decimal places. The post-activation staking reward reserve ca
 | `pool-r2/` | Public Miningcore compatibility patch, coin definition, safe example configuration and setup instructions |
 | `src/` | Selected, historical consensus and genesis source snapshot; not a complete buildable r2 node tree |
 | `tools/` | Published monetary-policy audit tooling for the source snapshot |
-| `wallet-releases/` | Reviewed desktop release manifest and multilingual release notes |
+| `wallet-releases/` | Reviewed desktop and Android release manifests and multilingual release notes |
 | `scripts/mirror-wallet-release.py` | Exact-size and SHA-256 verification for immutable release mirrors |
 | [PUBLICATION_SCOPE.md](PUBLICATION_SCOPE.md) | Public/private source boundary |
 | [SECURITY.md](SECURITY.md) | Security guidance and reporting |
