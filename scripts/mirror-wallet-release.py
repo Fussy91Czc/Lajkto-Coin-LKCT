@@ -41,6 +41,8 @@ def verify(manifest_path, output):
     m = json.loads(manifest_path.read_text())
     if m.get('schema') != 'lajkto-wallet-release-v1' or m.get('coin') not in ('CATH', 'LKCT'):
         raise ValueError('Invalid release schema or coin')
+    if type(m.get('make_latest', True)) is not bool:
+        raise ValueError('make_latest must be a boolean')
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{1,70}', m.get('tag', '')):
         raise ValueError('Invalid release tag')
     assets = m.get('assets', [])
@@ -105,7 +107,8 @@ def publish(m, output, notes, commit):
                 subprocess.run(['gh', 'release', 'upload', m['tag'], *missing], check=True)
     else:
         subprocess.run(['gh', 'release', 'create', m['tag'], *map(str, sorted(output.iterdir())),
-                        '--target', commit, '--title', m['title'], '--notes-file', str(notes), '--latest'], check=True)
+                        '--target', commit, '--title', m['title'], '--notes-file', str(notes),
+                        '--latest' if m.get('make_latest', True) else '--latest=false'], check=True)
 
 
 if __name__ == '__main__':
