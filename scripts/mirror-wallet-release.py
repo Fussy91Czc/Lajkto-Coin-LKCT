@@ -43,11 +43,30 @@ def verify(manifest_path, output):
         raise ValueError('Invalid release schema or coin')
     if type(m.get('make_latest', True)) is not bool:
         raise ValueError('make_latest must be a boolean')
+    supplemental = m.get('supplemental_metadata', False)
+    if type(supplemental) is not bool:
+        raise ValueError('supplemental_metadata must be a boolean')
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{1,70}', m.get('tag', '')):
         raise ValueError('Invalid release tag')
     assets = m.get('assets', [])
     if not 3 <= len(assets) <= 30 or len({a['name'] for a in assets}) != len(assets):
         raise ValueError('Invalid or duplicate assets')
+    if supplemental:
+        preserved = m.get('preserved_assets', [])
+        if (type(m.get('target_release_id')) is not int or m['target_release_id'] <= 0
+                or m.get('make_latest') is not False
+                or not 1 <= len(preserved) <= 30
+                or len({a['name'] for a in preserved}) != len(preserved)):
+            raise ValueError('Invalid supplemental release target')
+        for a in preserved:
+            if (not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', a['name'])
+                    or type(a['bytes']) is not int or not 1 <= a['bytes'] <= 536870912
+                    or not re.fullmatch(r'[0-9a-f]{64}', a['sha256'])):
+                raise ValueError('Invalid preserved artifact metadata')
+        reserved = {'release-signatures-manifest.json', 'SIGNATURES-SHA256SUMS.txt',
+                    'release-manifest.json', 'SHA256SUMS.txt'}
+        if {a['name'] for a in assets} & (reserved | {a['name'] for a in preserved}):
+            raise ValueError('Supplemental assets must use new names')
     output.mkdir(parents=True, exist_ok=True)
     opener = urllib.request.build_opener(RestrictedRedirect(m['coin']))
     for a in assets:
@@ -55,7 +74,9 @@ def verify(manifest_path, output):
         if m['coin'] == 'LKCT' and 'source' in name.lower():
             raise ValueError('LKCT internal source archives are outside the public release scope')
         if (not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', name)
-                or not name.startswith(m['coin'] + '-') or 'unsigned' in name.lower()
+                or not (name.startswith(m['coin'] + '-') or (supplemental and
+                    re.fullmatch(r'latest-(?:windows|linux)-[Rr][0-9]+(?:\.[0-9]+)*\.json', name)))
+                or 'unsigned' in name.lower()
                 or type(size) is not int or not 1 <= size <= 536870912
                 or not re.fullmatch(r'[0-9a-f]{64}', expected)):
             raise ValueError('Invalid artifact metadata')
@@ -82,19 +103,39 @@ def verify(manifest_path, output):
             finally:
                 if temp.exists():
                     temp.unlink()
-    (output / 'SHA256SUMS.txt').write_text(''.join(a['sha256'] + '  ' + a['name'] + '\n' for a in assets))
-    shutil.copyfile(manifest_path, output / 'release-manifest.json')
+    sums_name = 'SIGNATURES-SHA256SUMS.txt' if supplemental else 'SHA256SUMS.txt'
+    manifest_name = 'release-signatures-manifest.json' if supplemental else 'release-manifest.json'
+    (output / sums_name).write_text(''.join(a['sha256'] + '  ' + a['name'] + '\n' for a in assets))
+    shutil.copyfile(manifest_path, output / manifest_name)
     return m
 
 
 def publish(m, output, notes, commit):
     # Existing artifacts are immutable. Re-running can only add missing artifacts
     # with reviewed names, and never replace bytes from an earlier publication.
-    check = subprocess.run(['gh', 'release', 'view', m['tag'], '--json', 'tagName'], capture_output=True)
+    supplemental = m.get('supplemental_metadata', False)
+    fields = 'tagName,databaseId' if supplemental else 'tagName'
+    check = subprocess.run(['gh', 'release', 'view', m['tag'], '--json', fields], capture_output=True)
+    if supplemental:
+        if check.returncode != 0:
+            raise ValueError('Supplemental publication requires the existing release')
+        target = json.loads(check.stdout)
+        if target.get('databaseId') != m['target_release_id'] or target.get('tagName') != m['tag']:
+            raise ValueError('Supplemental release identity mismatch')
+        expected = {a['name'] for a in m['assets']} | {
+            'release-signatures-manifest.json', 'SIGNATURES-SHA256SUMS.txt'}
+        if {p.name for p in output.iterdir()} != expected:
+            raise ValueError('Unexpected supplemental output files')
     if check.returncode == 0:
         with tempfile.TemporaryDirectory() as temp:
             old = Path(temp)
             subprocess.run(['gh', 'release', 'download', m['tag'], '--dir', str(old)], check=True)
+            if supplemental:
+                for a in m['preserved_assets']:
+                    previous = old / a['name']
+                    if (not previous.is_file() or previous.stat().st_size != a['bytes']
+                            or sha256(previous) != a['sha256']):
+                        raise ValueError('Published base artifact differs: ' + a['name'])
             missing = []
             for p in sorted(output.iterdir()):
                 previous = old / p.name

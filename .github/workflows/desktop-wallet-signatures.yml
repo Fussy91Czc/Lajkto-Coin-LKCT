@@ -1,0 +1,46 @@
+name: Verify and publish desktop wallet signatures
+on:
+  push:
+    branches: [main]
+    paths:
+      - wallet-releases/desktop-signatures-r17.1.json
+      - scripts/mirror-wallet-release.py
+      - .github/workflows/desktop-wallet-signatures.yml
+  pull_request:
+    paths:
+      - wallet-releases/desktop-signatures-r17.1.json
+      - scripts/mirror-wallet-release.py
+      - .github/workflows/desktop-wallet-signatures.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: desktop-wallet-signatures-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify reviewed signatures and versioned feeds
+        run: python3 scripts/mirror-wallet-release.py --manifest wallet-releases/desktop-signatures-r17.1.json --output verified-desktop-signatures
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Add signatures without replacing published assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: python3 scripts/mirror-wallet-release.py --manifest wallet-releases/desktop-signatures-r17.1.json --output verified-desktop-signatures --publish --commit "$RELEASE_COMMIT"
