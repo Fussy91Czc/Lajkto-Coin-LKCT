@@ -1,0 +1,34 @@
+{
+  "schema": "lajkto-wallet-release-v1",
+  "coin": "LKCT",
+  "tag": "wallet-android-r16",
+  "title": "LKCT Wallet R16 for Android (versionCode 23)",
+  "make_latest": false,
+  "platform": "android",
+  "package": "eu.lajkto.lkctwallet",
+  "version": "R16",
+  "version_code": 23,
+  "abi": "arm64-v8a",
+  "physical_device_tested": false,
+  "assets": [
+    {
+      "name": "LKCT-Wallet-Android-R16-Update-R7-R8-R8a.apk",
+      "sha256": "84f9d2af962a94d137217c51cb7a8fe0ec45179ccccfc2ce43d75e742d0c26c4",
+      "bytes": 34237626,
+      "track": "r7",
+      "certificate_sha256": "1b3d41701d48947aa30fd6a95e691bb71146189b5a8f2ab48f684e75e50f071b"
+    },
+    {
+      "name": "LKCT-Wallet-Android-R16-from-20260922.apk",
+      "sha256": "b47bd91ac5ace2c49646dc5f121b1a8eecc040e3046e6e8210d096d23f2a7f03",
+      "bytes": 34237626,
+      "track": "september",
+      "certificate_sha256": "990ff433d9abbc0b4a519ff924b23a40d493a8dc93f93e668696b96975e4ace1"
+    },
+    {
+      "name": "LKCT-Wallet-Android-R16-Release-Notes.txt",
+      "bytes": 852,
+      "sha256": "28102d0c8b644f8c73c3088d421de65a1fe998d5ec1b6e5107e56b1670987dec"
+    }
+  ]
+}

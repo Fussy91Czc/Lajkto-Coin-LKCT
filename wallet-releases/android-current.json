@@ -1,34 +1,34 @@
 {
   "schema": "lajkto-wallet-release-v1",
   "coin": "LKCT",
-  "tag": "wallet-android-r18",
-  "title": "LKCT Wallet R18 for Android (versionCode 26)",
+  "tag": "wallet-android-r19",
+  "title": "LKCT Wallet R19 for Android (versionCode 27)",
   "make_latest": false,
   "platform": "android",
   "package": "eu.lajkto.lkctwallet",
-  "version": "R18",
-  "version_code": 26,
+  "version": "R19",
+  "version_code": 27,
   "abi": "arm64-v8a",
   "physical_device_tested": false,
   "assets": [
     {
-      "name": "LKCT-Wallet-Android-arm64-R18-from-R7-R8-R8a.apk",
-      "bytes": 34323642,
-      "sha256": "0fcfaac1bb3773b6d10ce248ae960aa429bda81074003372ed32e25e6c27826c",
-      "certificate_sha256": "1b3d41701d48947aa30fd6a95e691bb71146189b5a8f2ab48f684e75e50f071b",
-      "track": "r7"
+      "name": "LKCT-Wallet-Android-arm64-R19-from-R7-R8-R8a.apk",
+      "bytes": 34590028,
+      "sha256": "3a68bdd161ab832a02a46973669af0f2febf2288f3d0d829bfa96271d37895ba",
+      "track": "r7",
+      "certificate_sha256": "1b3d41701d48947aa30fd6a95e691bb71146189b5a8f2ab48f684e75e50f071b"
     },
     {
-      "name": "LKCT-Wallet-Android-arm64-R18-from-20260922.apk",
-      "bytes": 34323642,
-      "sha256": "07e0dfc10207ec05f34598ab863becea63d8c1fddfdac66e7b08260599a0ce21",
-      "certificate_sha256": "990ff433d9abbc0b4a519ff924b23a40d493a8dc93f93e668696b96975e4ace1",
-      "track": "september"
+      "name": "LKCT-Wallet-Android-arm64-R19-from-20260922.apk",
+      "bytes": 34590028,
+      "sha256": "0335a43f679d02130699cbc6eda6547256c8712a3128d5c5b45b0a4bba51bc0e",
+      "track": "september",
+      "certificate_sha256": "990ff433d9abbc0b4a519ff924b23a40d493a8dc93f93e668696b96975e4ace1"
     },
     {
-      "name": "LKCT-Wallet-Android-R18-Release-Notes.txt",
-      "bytes": 4738,
-      "sha256": "d53ae61add8dd3e4d02947cb47bc252cc97f30a785ee07c33f49b74e2a6621c5"
+      "name": "LKCT-Wallet-Android-R19-Release-Notes.txt",
+      "bytes": 2230,
+      "sha256": "08c7f980be3c929a93fc0acb97f8ff13a3f68cf99fbf1c46f7d948eceb83940c"
     }
   ]
 }
