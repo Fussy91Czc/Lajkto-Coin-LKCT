@@ -1,0 +1,54 @@
+name: Verify and publish archived Android wallets
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'wallet-releases/archive/android-*'
+      - .github/workflows/android-wallet-archive.yml
+  pull_request:
+    paths:
+      - 'wallet-releases/archive/android-*'
+      - .github/workflows/android-wallet-archive.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: android-wallet-archive-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify every reviewed artifact
+        run: |
+          set -e
+          for manifest in wallet-releases/archive/android-*.json; do
+            name=$(basename "$manifest" .json)
+            python3 scripts/mirror-wallet-release.py --manifest "$manifest" --notes "${manifest%.json}.md" --output "verified-android-archive/$name"
+          done
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Publish identical verified artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: |
+          set -e
+          for manifest in wallet-releases/archive/android-*.json; do
+            name=$(basename "$manifest" .json)
+            python3 scripts/mirror-wallet-release.py --manifest "$manifest" --notes "${manifest%.json}.md" --output "verified-android-archive/$name" --publish --commit "$RELEASE_COMMIT"
+          done
