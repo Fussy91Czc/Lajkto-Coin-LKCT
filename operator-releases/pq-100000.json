@@ -1,0 +1,24 @@
+{
+  "schema": "lkct-node-release-v1",
+  "coin": "LKCT",
+  "tag": "v1.2-operator-pq-100000",
+  "title": "LKCT v1.2 · Production node and pool kit for block 100,000",
+  "make_latest": false,
+  "activation_height": 100000,
+  "protocol_version": 17,
+  "daemon_version": "0.18.5.1-d01a6266b",
+  "assets": [
+    {
+      "name": "LKCT-Node-PQ-100000-Linux-x86_64-signed.zip",
+      "bytes": 9296544,
+      "sha256": "bc370a8dbc256ec0c5030ef0128a9c540d644918bdb79c16e818196a3882a3d5",
+      "platform": "Ubuntu 24.04 x86_64"
+    },
+    {
+      "name": "LKCT-Node-PQ-100000-Linux-Ubuntu22.04-Debian11-x86_64-signed.zip",
+      "bytes": 26279936,
+      "sha256": "8ae1a4060bf0078e381fd74660b805b11a718df1e157d5fc571d6a2fc6c7da3a",
+      "platform": "Ubuntu 22.04 and Debian 11 x86_64"
+    }
+  ]
+}

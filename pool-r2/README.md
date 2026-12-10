@@ -1,39 +1,51 @@
-# LKCT v1.2 r2 – PPLNS / SOLO pool setup
+# LKCT v1.2 – PPLNS / SOLO pool setup
 
-Release: 24 November 2026. Node version `0.18.5.1-a8f39fef5`. Protocol v17 activates at block **100000**. Install before that height; do not create a new chain or delete existing wallets/databases.
+Release: 10 December 2026. Install node `0.18.5.1-d01a6266b` before **block 100,000**, when protocol v17 and the public-amount post-quantum rules take effect. An existing pool can keep its backend, chain data, payout wallet and database. These daemon upgrade steps also apply to CoreMining and other backends.
 
 This starter kit contains a standalone coin definition, a credential-free Miningcore configuration, selected LKCT compatibility patches against Miningcore commit `171a262a3f7861bbb54178d385806b9afebcb0af`, and build instructions. The public configuration starts on loopback with automated payouts disabled. It is not a ready-to-run copy of the production LAJKTO pool or a guarantee of payout safety. The existing Miningcore base uses .NET 6, which is out of support; review dependencies and migrate to a supported runtime before public production use.
 
-## 1. Install the signed r2 node
+## 1. Install the signed v17 node
 
-Download the [Linux x64 signed operator ZIP](https://lajkto.eu/lkct/downloads/LKCT-v1.2-RC-a8f39fef5-Linux-x86_64-r2-signed.zip). Windows operators can obtain the [Windows operator ZIP](https://lajkto.eu/lkct/downloads/LKCT-v1.2-RC-a8f39fef5-Windows-x64-r2-signed.zip); these pool backend instructions target Linux x86_64. Verify the signing key against your already trusted LKCT key, not merely a key downloaded alongside the package.
+Download the signed archive for your Linux x86_64 host. Use your already trusted LKCT release public key. If you have its fingerprint, check the SHA-256 of the DER-encoded public key against that fingerprint before use. The project key fingerprint is `d15136fe5b1165bb8742ff22fea0090f021acd0dbcd412e5092b70b4228690d6`.
 
-Linux outer ZIP SHA-256: `eeb3eb28cebfc2230b31bd095edfd557e5bfe04b54e5726f0e47c43f70d01a93`.
+| Host | Signed ZIP | Outer ZIP SHA-256 |
+| --- | --- | --- |
+| Ubuntu 24.04 x86_64 | [Download](https://lajkto.eu/lkct/downloads/LKCT-Node-PQ-100000-Linux-x86_64-signed.zip) | `bc370a8dbc256ec0c5030ef0128a9c540d644918bdb79c16e818196a3882a3d5` |
+| Ubuntu 22.04 / Debian 11 x86_64 | [Download](https://lajkto.eu/lkct/downloads/LKCT-Node-PQ-100000-Linux-Ubuntu22.04-Debian11-x86_64-signed.zip) | `8ae1a4060bf0078e381fd74660b805b11a718df1e157d5fc571d6a2fc6c7da3a` |
 
-After extracting the outer ZIP in a clean directory, verify its inner archive:
+Extract the outer ZIP in a clean directory. Verify and extract the inner archive for your platform. The Ed25519 command uses OpenSSL 3.x. If Debian 11 only provides OpenSSL 1.1.1, verify the release on a trusted system with OpenSSL 3.x before transferring it to the node host.
 ```sh
 openssl pkeyutl -verify -pubin -inkey /path/to/trusted-release-public.pem -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
-sha256sum -c SHA256SUMS
-mkdir node-r2
-tar -xzf LKCT-v1.2-RC-a8f39fef5-Linux-x86_64-r2.tar.gz -C node-r2
-node-r2/bin/lajktod --lkct-release-info
-```
-The Linux daemon SHA-256 must be `3dcd90f392c1e518957a3ebd61e2c60db1f6c3116bdacb98255a18225bc06c37`. The probe must report mainnet_ready=true, version 0.18.5.1-a8f39fef5, activation_height=100000, and the original mainnet genesis. A probe is not a substitute for validating the signature.
+sha256sum --strict -c SHA256SUMS
 
-Run as a dedicated non-root user. For a **new** node:
+# Ubuntu 24.04
+tar -xzf LKCT-Node-PQ-100000-Linux-x86_64.tar.gz
+./LKCT-Node-PQ-100000-Linux-x86_64/run-lajktod --lkct-release-info
+
+# Ubuntu 22.04 / Debian 11
+tar -xzf LKCT-Node-PQ-100000-Linux-Ubuntu22.04-Debian11-x86_64.tar.gz
+./LKCT-Node-PQ-100000-Linux-Ubuntu22.04-Debian11-x86_64/lajkto-node --lkct-release-info
+```
+The probe should report `mainnet_ready=true`, version `0.18.5.1-d01a6266b`, `activation_height=100000`, and the original mainnet genesis. Keep the launcher and its full directory together so the bundled libraries are available.
+
+For an **existing pool**, pause payout processing and prevent its backend from submitting work while the daemon is stopped. Stop the old daemon cleanly, take a consistent snapshot of its data directory and retain its binary, configuration and wallet recovery material. Point the service to the absolute path of the new platform launcher, preserving its arguments, original data directory, service user, P2P settings and private RPC endpoint and credentials. Only one daemon may open the database. Start the new service and wait for synchronization before reconnecting the pool. Retain the existing wallet RPC, payout address, accounting and Stratum configuration.
+
+For a **new** node, run as a dedicated non-root user. Set `LKCT_NODE` to the absolute path of the platform launcher above.
 ```sh
 mkdir -p "$HOME/.lkct-pool/chain"
-node-r2/bin/lajktod --data-dir "$HOME/.lkct-pool/chain" --p2p-bind-ip 0.0.0.0 --p2p-bind-port 31780 --rpc-bind-ip 127.0.0.1 --rpc-bind-port 31781 --zmq-rpc-bind-ip 127.0.0.1 --zmq-rpc-bind-port 31782 --add-priority-node lajkto.eu:31780 --no-igd --check-updates disabled --non-interactive
+"$LKCT_NODE" --data-dir "$HOME/.lkct-pool/chain" --p2p-bind-ip 0.0.0.0 --p2p-bind-port 31780 --rpc-bind-ip 127.0.0.1 --rpc-bind-port 31781 --zmq-rpc-bind-ip 127.0.0.1 --zmq-rpc-bind-port 31782 --add-priority-node seed.lajkto.eu:31780 --no-igd --check-updates disabled --non-interactive
 ```
-For an existing node: back up its data and executable, stop it cleanly, and use its original data directory and configuration. Never open one LMDB with two daemons. Verify synchronization before continuing:
+
+Check mainnet genesis, synchronization, the v17/PQ schedule and optionally the next block template. The check is read-only. Add `--rpc-user YOUR_RPC_USER` if local RPC uses Digest authentication. Use the actual RPC port and an existing public pool address.
 ```sh
-curl -fsS http://127.0.0.1:31781/get_info
-curl -fsS http://127.0.0.1:31781/json_rpc -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":"1","method":"hard_fork_info","params":{"version":17}}'
+python3 check-node.py --rpc-port 31781
+python3 check-node.py --rpc-port 31781 --pool-address YOUR_LKCT_POOL_ADDRESS
 ```
+Compare the tip hash with a trusted mainnet peer or the [official explorer](https://lajkto.eu/lkct/explorer/). The next template uses major version 16 below height 100,000 and major version 17 from that height. Verify accepted Stratum shares and payout wallet synchronization after reconnecting.
 
 ## 2. Dedicated pool wallet and wallet RPC
 
-Create a dedicated pool wallet, not your personal wallet. Set a strong password locally and back up its seed offline. Note its public mainnet address; enter it in both pool configurations. Do not send the seed to the mining software or publish it.
+Skip wallet creation for an existing pool. The signed PQ daemon ZIPs contain the daemon and its runtime. To set up a new pool wallet, obtain the separately signed wallet CLI and wallet RPC from the [r2 operator archive](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/tag/v1.2-operator-r2). Verify that archive with the same trusted key and use its two wallet tools with the PQ daemon. Set a strong password locally and back up the seed offline. Use the public address in both pool configurations.
 ```sh
 umask 077
 mkdir -p "$HOME/.lkct-pool/wallet"
@@ -102,7 +114,7 @@ The official LAJKTO pool uses the same three ports at `lajkto.eu`. When operatin
 
 ## 5. Before real payouts or public launch
 
-- Verify signed r2 node, canonical chain tip, peer connectivity and wallet synchronization.
+- Verify the signed PQ node, canonical chain tip, peer connectivity and wallet synchronization. Check your backend for accepted work around the v17 change. Validate payout compatibility before enabling live automated payouts.
 - Test PPLNS and SOLO with an isolated database and wallet, accepted shares, block acceptance, maturity, reorg/orphan handling, and exactly-once payout accounting, including large fragmented payouts and interruption/recovery. Use an isolated test network for deliberately generated blocks. Never force artificial production difficulty.
 - Confirm backups and recovery, correct operator payout address, fee policy, access controls, sufficient peer connectivity and accounting reconciliation.
 - Only then deliberately enable paymentProcessing.enabled globally and for the intended pools, after stopping the test instance and reviewing the private configuration. Never run two payment processors against the same wallet/database.
@@ -110,7 +122,7 @@ The official LAJKTO pool uses the same three ports at `lajkto.eu`. When operatin
 
 ## Evidence and limitations
 
-LAJKTO PPLNS and SOLO are already operating on mainnet r2. In isolated testing on 22 November 2026 the exact r2 node returned jobs on all three Stratum test ports; one-thread XMRig received 26 accepted shares and zero rejected. Those tests used the existing LAJKTO Miningcore build, not a new build of this public kit, and did not test live post-fork payouts. This kit is a deployment starting point; it does not expose the internal production configuration, wallet or credentials.
+The production LAJKTO pool uses the PQ daemon. Isolated tests verified the v17 boundary and confirmed PQ migration and protected payment in subsequent blocks. The earlier three-port Stratum test recorded 26 accepted shares using the existing LAJKTO Miningcore build. Rebuild and test this public starter kit in your own environment before real payouts.
 
 Node releases: https://lajkto.eu/lkct/download.html#operator-node
 Public pool: https://lajkto.eu/pool/lkct.php
