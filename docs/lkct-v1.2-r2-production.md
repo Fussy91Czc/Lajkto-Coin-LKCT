@@ -1,5 +1,7 @@
 # LKCT v1.2 r2 — production node release
 
+Historical release. See the [current v17 node with post-quantum support](lkct-v1.2-pq-production.md) for production upgrades.
+
 **24 November 2026.** The official LAJKTO mainnet node has been upgraded to `0.18.5.1-a8f39fef5` (r2). The node is synchronized and the LAJKTO PPLNS and SOLO mining endpoints remain available.
 
 **Activation remains fixed at block 100,000 (protocol v17).** Installing or hosting this node now does not activate staking early. Historic blocks remain governed by the original rules. All operators must upgrade before activation to avoid following incompatible rules. No third-party approval is required for the official release; other operators' upgrade status is not guaranteed.

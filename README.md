@@ -6,47 +6,41 @@ Official public repository for **LKCT**, an independent CryptoNote-derived block
 
 ## Current release — start here
 
-**4 December 2026** · The signed Android wallet is **R19 (versionCode 27)** in both original signing tracks. **R17.1 (revision 25)** is the current Windows and Linux wallet.
+**10 December 2026** · **LKCT Wallet R20** is available for Android ARM64 and Linux x86_64. The Windows wallet remains on R17.1.
 
-**24 November 2026:** the official mainnet node runs LKCT **v1.2 r2** (`0.18.5.1-a8f39fef5`). Protocol v17 activates at **block 100,000**. The node is already deployed; the new consensus rules and staking are not yet active.
+The official mainnet node runs **`0.18.5.1-d01a6266b`**. Protocol v17, staking and the public-amount post-quantum rules apply from **block 100,000**. See the [current network status](https://lajkto.eu/postquantum/).
 
 | I want to… | Where to go |
 | --- | --- |
-| Run or upgrade a full node | [Production node r2 and verification](docs/lkct-v1.2-r2-production.md) · [Signed operator packages](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/tag/v1.2-operator-r2) |
+| Run or upgrade a full node | [Production node and verification](docs/lkct-v1.2-pq-production.md) · [Signed operator packages](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/tag/v1.2-operator-pq-100000) |
 | Download or update a wallet | [Current wallet downloads](#wallet-downloads) |
-| Install a node inside my wallet | [Wallet-managed installation](docs/lkct-v1.2-r2-production.md#wallet-managed-node-installation) |
+| Install a node inside my wallet | [Wallet-managed installation](docs/lkct-v1.2-pq-production.md#wallet-managed-node-installation) |
 | Mine LKCT | [PPLNS / SOLO / mobile mining](#mine-lkct) |
-| Operate my own mining pool | [Pool setup kit](pool-r2/README.md) · [CZ](pool-r2/README.cs.md) · [DE](pool-r2/README.de.md) · [ZIP](https://lajkto.eu/lkct/downloads/LKCT-Pool-v1.2-r2-Starter-Kit.zip) |
+| Operate my own mining pool | [Pool setup kit](pool-r2/README.md) · [CZ](pool-r2/README.cs.md) · [DE](pool-r2/README.de.md) · [ZIP](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/download/v1.2-operator-pq-100000/LKCT-Pool-v1.2-PQ-100000-Starter-Kit.zip) |
 | Integrate a mining directory | [Public JSON API](https://lajkto.eu/pool/lkct-stats.php) · [Integration guide](https://lajkto.eu/lkct/developers.html#api) |
 | Understand consensus and staking | [Monetary policy](#monetary-policy) · [Original v1.2 proposal](docs/lkct-policy-v1.2-plan.md) |
 | View project history | [Milestones and historical releases](docs/MILESTONES.md) |
 
 ## Wallet downloads
 
-**Desktop R17.1 (revision 25)** includes an encrypted recipient address book, encrypted payment messages with durable delivery retries, and confirmation counts directly in history. R17.1 also fixes message-session locking: locking clears the active message view and invalidates old network replies; unlocking reloads the saved encrypted cache. Message delivery retries do not send the payment again.
+**R20** includes post-quantum backup, migration and protected payment for Android and Linux. Migration and payment require explicit confirmation. Protected transaction amounts are public. Keep the existing wallet files, keys and synchronization cache while updating.
 
 | Platform / signing track | Current offered wallet | Download |
 | --- | --- | --- |
 | Windows x64 | R17.1, revision 25 | [ZIP](https://lajkto.eu/lkct/downloads/LKCT-Wallet-Windows-x64-R17.1.zip) |
-| Ubuntu 22.04+ x64 | R17.1, revision 25 | [DEB](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R17.1-Ubuntu22.04-amd64.deb) · [AppImage](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R17.1-Linux-x86_64.AppImage) |
-| Debian 11 Legacy x64 | R17.1, revision 25 | [DEB](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R17.1-Debian11-Legacy-amd64.deb) · [Portable TAR.GZ](https://lajkto.eu/lkct/downloads/LKCT-Wallet-Linux-Legacy-x86_64-R17.1.tar.gz) |
-| Android ARM64, R7/R8/R8a signing track | R19, versionCode 27 | [Official APK update](https://lajkto.eu/lkct/android-wallet-download.php?track=r7) |
-| Android ARM64, 22 September signing track | R19, versionCode 27 | [Official APK update](https://lajkto.eu/lkct/android-wallet-download.php?track=september) |
+| Ubuntu 22.04+ x64 | R20, revision 28 | [Signed DEB](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R20-Ubuntu22.04-amd64.deb) |
+| Debian 11 Legacy x64 | R20, revision 28 | [Signed DEB](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R20-Debian11-Legacy-amd64.deb) |
+| Android ARM64, R7/R8/R8a signing track | R20, versionCode 28 | [Official APK update](https://lajkto.eu/lkct/android-wallet-download.php?track=r7) |
+| Android ARM64, 22 September signing track | R20, versionCode 28 | [Official APK update](https://lajkto.eu/lkct/android-wallet-download.php?track=september) |
 
-[R17.1 release and assets on GitHub](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/tag/wallet-r17.1) · [R17.1 SHA-256 checksums](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/download/wallet-r17.1/SHA256SUMS.txt) · [Reviewed release manifest](wallet-releases/current.json) · [Release notes in Czech, English and German](wallet-releases/RELEASE-NOTES.md) · [Android signing-aware update feed](https://lajkto.eu/lkct/downloads/android-wallet-updates.json)
-
-The five desktop packages are mirrored from the official server only after their exact sizes and SHA-256 hashes pass verification. Windows has no Authenticode signature. The signed automatic-update feed is a separate channel and is not promoted to R17.1 by this release.
-
-Keep the existing wallet, `.keys` file and synchronization cache when updating. Payment messages require a compatible wallet on both sides; the recipient must open the updated wallet once to register its public message key. Desktop regression tests cover locking, delayed replies, native recipient persistence, signatures and the packaged UI with the signed node bundle. They do not represent a funded mainnet transfer test.
-
-**Android R19 (versionCode 27)** adds biometric unlock, encrypted NFC backup and recovery, QR address scanning, and notifications with optional sound. Wallet synchronization and downloads can continue in the background. Choose the APK for your installed signing track and securely back up your recovery information before upgrading. APK signatures and contents were verified. Physical-phone biometric and NFC tests are pending.
-
-[R19 release and both APKs](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/tag/wallet-android-r19) · [SHA-256 checksums](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/download/wallet-android-r19/SHA256SUMS.txt) · [Reviewed Android manifest](wallet-releases/android-current.json) · [Release notes in Czech, English and German](wallet-releases/ANDROID-RELEASE-NOTES.md)
+[R20 release notes](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R20-Release-Notes.txt) · [R20 checksums](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R20-SHA256SUMS.txt) · [Android signing-aware update feed](https://lajkto.eu/lkct/downloads/android-wallet-updates.json)
 
 ### Previous wallet versions
 
 | Platform | Version | Downloads |
 | --- | --- | --- |
+| Windows and Linux x64 | R17.1 | [GitHub](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/tag/wallet-r17.1) |
+| Android ARM64, both signing tracks | R19 | [GitHub](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/tag/wallet-android-r19) |
 | Android ARM64, both signing tracks | R18 | [GitHub](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/tag/wallet-android-r18) · [Website](https://lajkto.eu/lkct/archive/#android-r18) |
 | Android ARM64, both signing tracks | R16 | [GitHub](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/tag/wallet-android-r16) · [Website](https://lajkto.eu/lkct/archive/#android-r16) |
 | Android ARM64, R7/R8/R8a track | R13 | [GitHub](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/tag/v1.2-android-r13) · [Website](https://lajkto.eu/lkct/archive/#android-r13) |
@@ -54,7 +48,7 @@ Keep the existing wallet, `.keys` file and synchronization cache when updating. 
 
 [Website archive](https://lajkto.eu/lkct/archive/) · [All releases on GitHub](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases)
 
-To install and host the signed r2 node inside a compatible wallet, open **Settings → Network & node → Download and install node v1.2**, complete installation, then enable hosting. Activation remains determined by blockchain height, not installation time.
+For node hosting in a compatible wallet, see [wallet-managed installation](docs/lkct-v1.2-pq-production.md#wallet-managed-node-installation).
 
 ## Mine LKCT
 
@@ -80,14 +74,14 @@ Use your own valid LKCT receiving address with a compatible RandomX miner. For y
 | Voluntary staking reward reserve | Not active | Up to 200 million LKCT |
 | Permanent security subsidy | None | 0.75 LKCT/block only after original mining allocation exhaustion |
 
-Precision is eight decimal places. The post-activation staking reward reserve caps reward promises; it is not circulating supply. After permanent security emission starts there is no fixed total supply cap. See [production release and test evidence](docs/lkct-v1.2-r2-production.md) and the [original proposal](docs/lkct-policy-v1.2-plan.md). All operators should upgrade before the fixed activation height. Other operators' upgrade readiness is not guaranteed, and internal engineering tests are not independent certification.
+Precision is eight decimal places. The post-activation staking reward reserve caps reward promises. After permanent security emission starts there is no fixed total supply cap. See the [production release](docs/lkct-v1.2-pq-production.md) and the [original proposal](docs/lkct-policy-v1.2-plan.md). All operators should upgrade before the fixed activation height.
 
 ## Repository layout
 
 | Directory / file | Purpose |
 | --- | --- |
 | `docs/` | Production release notes, historical proposal, milestones, public media and project vision |
-| `pool-r2/` | Public Miningcore compatibility patch, coin definition, safe example configuration and setup instructions |
+| `pool-r2/` | Current operator kit with daemon check, Miningcore compatibility patch, coin definition and example configuration |
 | `src/` | Selected, historical consensus and genesis source snapshot; not a complete buildable r2 node tree |
 | `tools/` | Published monetary-policy audit tooling for the source snapshot |
 | `wallet-releases/` | Reviewed desktop and Android release manifests and multilingual release notes |
@@ -96,7 +90,7 @@ Precision is eight decimal places. The post-activation staking reward reserve ca
 | [SECURITY.md](SECURITY.md) | Security guidance and reporting |
 | [UPSTREAM.md](UPSTREAM.md), [LICENSE](LICENSE) | Upstream attribution and licensing |
 
-GitHub Releases retains historical package names and test releases for traceability. The r2 operator release currently carries a legacy candidate label; the matching Linux node has been deployed to the official mainnet. Use the current-release table above rather than treating release ordering or old filenames as a version recommendation.
+GitHub Releases retains historical package names for traceability. The current-release table identifies the recommended node and wallet for each supported platform.
 
 ## Lajkto Fox 🦊
 

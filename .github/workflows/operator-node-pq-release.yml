@@ -1,0 +1,52 @@
+name: Verify and publish LKCT node for block 100000
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - operator-releases/pq-100000.json
+      - operator-releases/PQ-100000.md
+      - scripts/mirror-lkct-operator-release.py
+      - .github/workflows/operator-node-pq-release.yml
+  pull_request:
+    paths:
+      - operator-releases/**
+      - scripts/mirror-lkct-operator-release.py
+      - .github/workflows/operator-node-pq-release.yml
+      - pool-r2/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lkct-operator-node-pq-100000-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify the signed node archives and public pool kit
+        run: python3 scripts/mirror-lkct-operator-release.py --output verified-operator-release
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Publish identical verified archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: python3 scripts/mirror-lkct-operator-release.py --output verified-operator-release --publish --commit "$RELEASE_COMMIT"
