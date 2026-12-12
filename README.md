@@ -6,7 +6,7 @@ Official public repository for **LKCT**, an independent CryptoNote-derived block
 
 ## Current release — start here
 
-**10 December 2026** · **LKCT Wallet R20** is available for Android ARM64 and Linux x86_64. The Windows wallet remains on R17.1.
+**11 December 2026** · Current public wallet releases: **Windows R23**, **Android R22** (two release signing tracks and separate BETA), **Linux R21** (four distributions). The official LAJKTO update feeds and downloads offer these versions. All eight public package hashes and sizes were rechecked on 12 December 2026.
 
 The official mainnet node runs **`0.18.5.1-d01a6266b`**. Protocol v17, staking and the public-amount post-quantum rules apply from **block 100,000**. See the [current network status](https://lajkto.eu/postquantum/).
 
@@ -23,17 +23,29 @@ The official mainnet node runs **`0.18.5.1-d01a6266b`**. Protocol v17, staking a
 
 ## Wallet downloads
 
-**R20** includes post-quantum backup, migration and protected payment for Android and Linux. Migration and payment require explicit confirmation. Protected transaction amounts are public. Keep the existing wallet files, keys and synchronization cache while updating.
+Current wallets provide post-quantum backup, migration and protected payment under the public-amount v17 mainnet rules at block 100,000. R21 Linux and R23 Windows show the confirmed PQ balance shield. Android R22 improves narrow-screen Settings, exposes updates and starts the bundled verified node directly. Preserve your existing wallet, keys and node data; migration and payment require explicit confirmation.
 
 | Platform / signing track | Current offered wallet | Download |
 | --- | --- | --- |
-| Windows x64 | R17.1, revision 25 | [ZIP](https://lajkto.eu/lkct/downloads/LKCT-Wallet-Windows-x64-R17.1.zip) |
-| Ubuntu 22.04+ x64 | R20, revision 28 | [Signed DEB](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R20-Ubuntu22.04-amd64.deb) |
-| Debian 11 Legacy x64 | R20, revision 28 | [Signed DEB](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R20-Debian11-Legacy-amd64.deb) |
-| Android ARM64, R7/R8/R8a signing track | R20, versionCode 28 | [Official APK update](https://lajkto.eu/lkct/android-wallet-download.php?track=r7) |
-| Android ARM64, 22 September signing track | R20, versionCode 28 | [Official APK update](https://lajkto.eu/lkct/android-wallet-download.php?track=september) |
+| Windows x64 | R23, revision 31 | [ZIP](https://lajkto.eu/lkct/downloads/LKCT-Wallet-Windows-x64-R23.zip) |
+| Ubuntu 22.04+ x64 | R21, revision 29 | [Signed DEB](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R21-Ubuntu22.04-amd64.deb) |
+| Debian 11 Legacy x64 | R21, revision 29 | [Signed DEB](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R21-Debian11-Legacy-amd64.deb) |
+| Linux x86_64 | R21, revision 29 | [Signed AppImage](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R21-Linux-x86_64.AppImage) |
+| Linux Legacy x86_64 | R21, revision 29 | [Signed TAR.GZ](https://lajkto.eu/lkct/downloads/LKCT-Wallet-Linux-Legacy-x86_64-R21.tar.gz) |
+| Android ARM64, R7/R8/R8a signing track | R22, versionCode 30 | [Matching APK update](https://lajkto.eu/lkct/android-wallet-download.php?track=r7) |
+| Android ARM64, 22 September signing track | R22, versionCode 30 | [Matching APK update](https://lajkto.eu/lkct/android-wallet-download.php?track=september) |
+| Android R12 BETA, separate app identity | R22, versionCode 30 | [Matching BETA APK](https://lajkto.eu/lkct/downloads/LKCT-Wallet-Android-arm64-R22-from-R12-Beta.apk) |
 
-[R20 release notes](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R20-Release-Notes.txt) · [R20 checksums](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R20-SHA256SUMS.txt) · [Android signing-aware update feed](https://lajkto.eu/lkct/downloads/android-wallet-updates.json)
+**Release notes (CS/EN/DE) and checksums:** [Windows R23](https://lajkto.eu/lkct/downloads/LKCT-Wallet-Windows-R23-Release-Notes.txt) · [SHA-256](https://lajkto.eu/lkct/downloads/LKCT-Wallet-Windows-R23-SHA256SUMS.txt) · [Linux R21](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R21-Release-Notes.txt) · [SHA-256](https://lajkto.eu/lkct/downloads/LKCT-Wallet-R21-SHA256SUMS.txt) · [Android R22](https://lajkto.eu/lkct/downloads/LKCT-Wallet-Android-R22-Release-Notes.txt) · [SHA-256](https://lajkto.eu/lkct/downloads/LKCT-Wallet-Android-R22-SHA256SUMS.txt).
+
+**Update feeds:** [Windows](https://lajkto.eu/lkct/downloads/latest-windows.json) · [Linux](https://lajkto.eu/lkct/downloads/latest-linux.json) · [Android release](https://lajkto.eu/lkct/downloads/android-wallet-updates.json) · [Android BETA](https://lajkto.eu/lkct/downloads/android-wallet-beta-updates.json).
+
+Android direct R12 → R22 installation passed on an isolated Android 15 emulator for both signing tracks and BETA: app identity and encrypted test file preserved, updated app launched. A real R21 wallet UI offered R22 from the production feed; R22 started the bundled node through its UI. This does not claim a completed physical-phone update or a complete system installer flow. Linux R21 portable packages passed isolated Ubuntu 22.04 and Debian 11 runtime checks. Windows R23 passed isolated runtime checks for its bundled node and PQ migration/spend/change at the v17 boundary. Complete desktop in-place upgrade coverage has not been established in this audit.
+
+CZ: Aktuální veřejné peněženky: Windows R23, Android R22 a Linux R21. Android vyžaduje shodnou podpisovou řadu; zachovejte data původní aplikace.
+DE: Aktuelle öffentliche Wallets: Windows R23, Android R22 und Linux R21. Unter Android die passende Signaturvariante wählen und vorhandene Wallet-Daten behalten.
+
+The newest packages are currently served from the official website. Older GitHub binary releases below are historical, not the current update channel.
 
 ### Previous wallet versions
 
