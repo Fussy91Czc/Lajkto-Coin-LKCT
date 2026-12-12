@@ -45,7 +45,7 @@ Android direct R12 → R22 installation passed on an isolated Android 15 emulato
 CZ: Aktuální veřejné peněženky: Windows R23, Android R22 a Linux R24. Android vyžaduje shodnou podpisovou řadu; zachovejte data původní aplikace.
 DE: Aktuelle öffentliche Wallets: Windows R23, Android R22 und Linux R24. Unter Android die passende Signaturvariante wählen und vorhandene Wallet-Daten behalten.
 
-The newest packages are currently served from the official website. Older GitHub binary releases below are historical, not the current update channel.
+Linux R24 is mirrored in [GitHub Releases](https://github.com/Fussy91Czc/Lajkto-Coin-LKCT/releases/tag/wallet-r24-linux) with all four packages, their signatures and verified checksums. The official website remains the current update channel for Windows R23 and Android R22. Historical GitHub releases below are retained for traceability.
 
 ### Previous wallet versions
 
