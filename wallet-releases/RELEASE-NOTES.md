@@ -1,31 +1,26 @@
-# LKCT Wallet R17.1 — recipient messages, address book and confirmations
+# LKCT Wallet R24 Linux (revision 32)
 
-## Česky
+Published 12 December 2026 for all four Linux variants. Windows R23 and Android R22 remain current while final R24 checks are incomplete. Linux packages passed isolated launch and signed bundled-node checks on Ubuntu 22.04 and Debian 11. All four public HTTPS hashes and Ed25519 signatures verified. Full in-place upgrades and funded remote PQ migration have not been retested.
 
-R17.1 opravuje zamykání zpráv: zamčení vyčistí zobrazený text a zneplatní staré síťové odpovědi. Odemčení stejné peněženky načte uložené zprávy znovu. Oprava prošla 14 skutečnými Qt regresními kontrolami včetně opožděné odpovědi po zamčení a odemčení.
+LKCT Wallet R24 / revision 32
 
-R17.1 (revize 25) přidává adresář příjemců uložený v šifrované peněžence, šifrované zprávy příjemci navázané na konkrétní platbu a odolné opakování doručení zprávy. Opakování zprávy znovu neposílá peníze. Historie přímo zobrazuje počet potvrzení a při nedostupném uzlu označí stav jako neověřený. Zachovává opravu výběru výstupů z R16, zvukové platby a podporu vlastního podepsaného uzlu.
+CS
+Vlastní uzel není podmínkou PQ ochrany. Oficiální HTTPS uzel LAJKTO lze použít pro PQ migraci, ověřování a chráněné platby. Ověření identity, genesis, pravidel v17 a společného tipu zůstává povinné. Opravena obsluha důvěry přesného místního TLS certifikátu; plošné vypnutí TLS není povoleno.
+Přehled zobrazuje celkovou jistinu otevřených stakingových pozic a jednotlivé termíny. Zbývající dny jsou počítány z ověřeného konsenzuálního času a zaokrouhleny nahoru. Neověřený stav není nula. Detail ukazuje sjednanou odměnu a částku při splatnosti před poplatkem za výběr. Potvrzené stakingové vklady a výběry jsou rozpoznávány podle skutečných transakcí peněženky.
+Pravidla v17, genesis, sazby a uzel 12003 se nemění. Při aktualizaci zachovej klíče a data.
 
-Windows ZIP a linuxové balíčky obsahují skutečně ověřený build R17.1. Při aktualizaci zachovejte původní soubor peněženky, soubor `.keys` a synchronizační cache. Zprávy vyžadují aktualizovanou peněženku na obou stranách a registraci příjemcova klíče při jejím otevření.
+EN
+Own-node hosting is optional for PQ protection. The official LAJKTO HTTPS node can be used for migration, verification and protected payments; strict identity, genesis, v17 policy and matching scanned tip checks remain. Local certificate trust is limited to the exact managed TLS identity.
+Overview shows total open staking principal and individual terms. Remaining days use verified consensus time rounded upward, not a block-count estimate. Unknown amounts are not zero. Details show the agreed reward and maturity payout before the withdrawal fee. Confirmed staking deposits and withdrawals are identified from the wallet's actual transactions.
+No change to v17 rules, genesis, rates or node 12003. Preserve wallet keys and data.
 
-Android se publikuje samostatně až s ověřeným původním podpisem aplikace. Nové mobilní výkonové profily RandomX nejsou součástí tohoto desktopového vydání. Windows aplikace nemá Authenticode podpis. Automatický aktualizační kanál se přepíná až po ověření původního Ed25519 podpisu vydání.
+DE
+Ein eigener Knoten ist für den PQ-Schutz optional. Der offizielle HTTPS-Knoten von LAJKTO kann für Migration, Prüfung und geschützte Zahlungen verwendet werden. Identität, Genesis, v17-Regeln und übereinstimmender Wallet-Tip werden weiterhin strikt geprüft. Das lokale TLS-Zertifikat wird ausschließlich anhand der exakten verwalteten Identität akzeptiert.
+Die Übersicht zeigt die offene Staking-Gesamteinlage und Laufzeiten. Resttage basieren auf der verifizierten Konsenszeit und werden aufgerundet. Ungeprüfte Werte sind nicht null. Details zeigen vereinbarte Prämie und Betrag bei Fälligkeit vor Auszahlungsgebühr. Bestätigte Staking-Einlagen und Auszahlungen werden anhand tatsächlicher Wallet-Transaktionen erkannt.
+v17-Regeln, Genesis, Zinssätze und Knoten 12003 unverändert. Schlüssel und Wallet-Daten behalten.
 
-## English
+CS: Sjednocený štít ověřuje chráněné prostředky i přes oficiální uzel. Rozpracovaný PQ sken navazuje na ověřené celé bloky; potvrzení aktuálního zůstatku vždy vyžaduje shodný tip.
+EN: The unified shield verifies protected funds through the official node. Interrupted PQ scans reuse complete-block checkpoints; current-balance confirmation still requires a matching tip.
+DE: Das einheitliche Schild prüft geschützte Mittel auch über den offiziellen Knoten. Unterbrochene PQ-Scans verwenden vollständige Block-Checkpoints; aktuelles Guthaben erfordert einen übereinstimmenden Tip.
 
-R17.1 fixes message-session locking: locking clears displayed plaintext and invalidates outstanding callbacks. Unlocking the same wallet reloads durable messages. Fourteen actual Qt regression checks cover delayed replies after lock/unlock and wallet switching.
-
-R17.1 (revision 25) adds an encrypted recipient address book, encrypted recipient messages bound to the exact transaction, and durable message delivery retries. Message retries never send funds again. Transaction history shows confirmation counts directly and marks unavailable chain information as unverified. R16 output-selection fixes, audio payments and the signed local node are preserved.
-
-The release includes verified Windows and Linux builds with the released wallet features. Keep the existing wallet, `.keys` file and synchronization cache when updating. Both parties need a message-capable wallet, and the recipient must open it once to register its public message key.
-
-Android is published separately after verification with the original application signing identity. New mobile RandomX performance profiles are not part of this desktop release. Windows has no Authenticode signature. The automatic updater is promoted only after the original release Ed25519 signature has been verified.
-
-## Deutsch
-
-R17.1 korrigiert das Sperren von Nachrichtensitzungen: Klartextansichten werden geleert und ausstehende Antworten ungültig. Beim Entsperren derselben Wallet werden gespeicherte Nachrichten erneut geladen. Vierzehn tatsächliche Qt-Regressionstests prüfen auch verspätete Antworten und Wallet-Wechsel.
-
-R17.1 (Revision 25) ergänzt ein verschlüsseltes Empfängeradressbuch, verschlüsselte Nachrichten zur jeweiligen Transaktion und wiederholbare Nachrichtenzustellung. Wiederholungen versenden keine zusätzliche Zahlung. Der Transaktionsverlauf zeigt die Bestätigungszahl direkt und kennzeichnet nicht verfügbare Blockchain-Daten als ungeprüft. Die Ausgangsauswahl aus R16, Audionachrichten und der signierte eigene Knoten bleiben erhalten.
-
-Das Release enthält geprüfte Windows- und Linux-Pakete mit den veröffentlichten Wallet-Funktionen. Bestehende Wallet-, `.keys`- und Cache-Dateien bei der Aktualisierung behalten. Beide Seiten benötigen eine aktualisierte Wallet; der Empfänger muss sie einmal zur Registrierung seines öffentlichen Nachrichtenschlüssels öffnen.
-
-Android folgt separat nach Prüfung der ursprünglichen App-Signatur. Neue mobile RandomX-Leistungsprofile sind nicht Bestandteil dieses Desktop-Releases. Die Windows-Anwendung besitzt keine Authenticode-Signatur. Der automatische Updatekanal wird erst nach Prüfung der ursprünglichen Ed25519-Release-Signatur umgestellt.
+[Official downloads](https://lajkto.eu/lkct/download.html)

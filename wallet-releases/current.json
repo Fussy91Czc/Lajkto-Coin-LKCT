@@ -1,33 +1,64 @@
 {
   "schema": "lajkto-wallet-release-v1",
   "coin": "LKCT",
-  "tag": "wallet-r17.1",
-  "title": "LKCT Wallet R17.1 (revision 25)",
+  "tag": "wallet-r24-linux",
+  "title": "LKCT Wallet R24 Linux (revision 32)",
+  "make_latest": false,
   "assets": [
     {
-      "name": "LKCT-Wallet-Windows-x64-R17.1.zip",
-      "bytes": 127623717,
-      "sha256": "0ac737da05fe936d45d74af1d7bae39b46a166821144210ae01ceb162d1ee389"
+      "name": "LKCT-Wallet-R24-Ubuntu22.04-amd64.deb",
+      "bytes": 76289336,
+      "sha256": "675cf725dfa34e5a87399c98d5cedd988051185b8f0f763a2279d61fbca885ad"
     },
     {
-      "name": "LKCT-Wallet-Linux-Legacy-x86_64-R17.1.tar.gz",
-      "bytes": 88694229,
-      "sha256": "4a316ddc64f738bacc8e0a93c369538c49c046511ee42be73cec4517d80e0dec"
+      "name": "LKCT-Wallet-R24-Debian11-Legacy-amd64.deb",
+      "bytes": 76289148,
+      "sha256": "f1097d9416aee901cd94e9f9583bec871ffec609f4d73b4ad1868aa9c4fc848a"
     },
     {
-      "name": "LKCT-Wallet-R17.1-Debian11-Legacy-amd64.deb",
-      "bytes": 60332004,
-      "sha256": "6ba0ba9ac9c5bf940616996ade806ad5bcb436a39bb8f6ddc43120fa37855874"
+      "name": "LKCT-Wallet-R24-Linux-x86_64.AppImage",
+      "bytes": 86301176,
+      "sha256": "0c4a59212a6edab92b098cad4d2a67ef8a430d01784af84caeb3277590f238bc"
     },
     {
-      "name": "LKCT-Wallet-R17.1-Ubuntu22.04-amd64.deb",
-      "bytes": 60332432,
-      "sha256": "6c7b2fd78d143818e3e479bc795d51705b7d922c8dd8a93178084eaec58bc624"
+      "name": "LKCT-Wallet-Linux-Legacy-x86_64-R24.tar.gz",
+      "bytes": 95927097,
+      "sha256": "d5a486466159cf1655c62e0eb6d56510a4f0246b515e445d5f65a973c9143489"
     },
     {
-      "name": "LKCT-Wallet-R17.1-Linux-x86_64.AppImage",
-      "bytes": 88758776,
-      "sha256": "6f3d6264707acf679cfafaa7fd828a8d3ca3e737a4aa020e86fa6ad835ec723c"
+      "name": "LKCT-Wallet-R24-Ubuntu22.04-amd64.deb.sig",
+      "bytes": 64,
+      "sha256": "db397cb60247e7a31d66c92f0065f139fec99c38575b6e385ecd8f5198df2abf"
+    },
+    {
+      "name": "LKCT-Wallet-R24-Debian11-Legacy-amd64.deb.sig",
+      "bytes": 64,
+      "sha256": "7b3df2c3a9e5e7a2cbe1a947500940513ba4003a8989f6c259df8fcdb585b6a0"
+    },
+    {
+      "name": "LKCT-Wallet-R24-Linux-x86_64.AppImage.sig",
+      "bytes": 64,
+      "sha256": "1c4c93fe44c9180ab1f594aedff0fe08b6e9f5ce8dff4f3dab9afa0dcf28d432"
+    },
+    {
+      "name": "LKCT-Wallet-Linux-Legacy-x86_64-R24.tar.gz.sig",
+      "bytes": 64,
+      "sha256": "455cdcd91a5a07793bda68a0447043378a13bac0d2dec51bb5e39f6c30b77e4c"
+    },
+    {
+      "name": "LKCT-Wallet-R24-Release-Notes.txt",
+      "bytes": 3056,
+      "sha256": "fcc6b9ed28bd55d53954b4fb6f5277474a5e0a44280fb44cb9c8324b746eddcd"
+    },
+    {
+      "name": "LKCT-Wallet-R24-SHA256SUMS.txt",
+      "bytes": 966,
+      "sha256": "d14ed550a141d0d9f4502e4c3a58eea6b2ae2a4cee20c261c2ed41ee5b4e2f4b"
+    },
+    {
+      "name": "LKCT-Wallet-R24-SHA256SUMS.txt.sig",
+      "bytes": 64,
+      "sha256": "13dcf625d0e04af519eec5659b683a67b7d9f1a8e56bb85babdc316c13991c62"
     }
   ]
 }
